@@ -4,8 +4,8 @@
   const $=id=>document.getElementById(id);
 
   const bm=hnBasemaps();
-  const map=L.map('map',{layers:[bm.initial],zoomControl:true}).setView([28.3,84.1],7);
-  map.fitBounds([[26.3,80.0],[30.5,88.3]]);
+  const map=L.map('map',{layers:[bm.initial],zoomControl:true,zoomSnap:.25}).setView([28.3,84.1],7);
+  map.fitBounds([[26.3,80.0],[30.5,88.3]],{padding:[4,4]});
   L.control.layers(bm.all,null,{collapsed:true}).addTo(map);
   L.control.scale({imperial:false}).addTo(map);
 
@@ -63,5 +63,7 @@
   }
   $('list').addEventListener('click',e=>{const li=e.target.closest('li[data-id]');if(!li)return;
     const m=marks.get(+li.dataset.id);if(m){map.flyTo(m.getLatLng(),11);m.openPopup()}});
+  const ft=$('ftoggle');
+  if(ft)ft.onclick=()=>{const o=$('fbody').classList.toggle('open');ft.setAttribute('aria-expanded',o)};
   F.fire();
 })().catch(e=>{document.getElementById('map').innerHTML='<p style="padding:20px">Could not load map data ('+e.message+'). Try a hard refresh (Ctrl+F5). If it persists, the data files may be missing from the deployment.</p>'});

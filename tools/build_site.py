@@ -75,8 +75,8 @@ def layout(title, desc, path, body, base="", active=None, head="", scripts="", l
 </head><body>
 <header class="site"><div class="wrap">
 <a class="logo" href="{base}index.html">Hydro Nepal</a>
-<nav class="main" aria-label="Main"><a href="{MAIN}/" rel="noopener">Home</a>{nav}</nav>
 <div class="right"><button id="theme" type="button" aria-label="Toggle theme"></button><a class="parent" href="{MAIN}/" rel="noopener">Main site &#8599;</a></div>
+<nav class="main" aria-label="Main"><a href="{MAIN}/" rel="noopener">Home</a>{nav}</nav>
 </div></header>
 <main><div class="wrap">
 {body}
@@ -148,9 +148,12 @@ home = f"""<p class="eyebrow">Maps &middot; Hydropower</p><h1>Nepal Hydropower M
 <div class="mapwrap">
 <aside class="side" aria-label="Filters and results">
 <div id="summary" style="margin-bottom:10px">Loading…</div>
+<button class="btn ghost mobile-only" id="ftoggle" type="button" aria-expanded="false" aria-controls="fbody">Filters &amp; layers</button>
+<div id="fbody">
 {filters_html(False)}
 <div class="legend" id="legend" aria-label="Status legend"></div>
 <div class="layers"><label><input type="checkbox" id="t-prov" checked> Provinces</label><label><input type="checkbox" id="t-dist"> Districts</label><label><input type="checkbox" id="t-area"> Licence areas</label></div>
+</div>
 <ul class="list" id="list"></ul>
 </aside>
 <div id="map" role="application" aria-label="Map of hydropower projects in Nepal"></div>
@@ -176,7 +179,7 @@ write("index.html", layout(
 # ---------------- projects table ----------------
 tbl = f"""<p class="eyebrow">Database</p><h1>All hydropower projects</h1>
 <p class="lead">Search and sort the full list of {len(P)} DoED-listed projects. Click a column to sort, a project name for full details.</p>
-<div class="card">{filters_html(True, True)}</div>
+<details class="card fdet" id="fdet" open><summary>Search &amp; filters</summary>{filters_html(True, True)}</details>
 <div class="toolbar"><div id="count" aria-live="polite">Loading…</div><button class="btn" id="csv" type="button">Download CSV</button></div>
 <div class="tablewrap"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
 <p style="text-align:center"><button class="btn ghost" id="more" type="button">Show more</button></p>

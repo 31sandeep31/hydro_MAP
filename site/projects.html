@@ -11,17 +11,17 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=20261030103017">
+<link rel="stylesheet" href="assets/style.css?v=20261030115806">
 </head><body>
 <header class="site"><div class="wrap">
 <a class="logo" href="index.html">Hydro Nepal</a>
-<nav class="main" aria-label="Main"><a href="https://sandeepkafle.com.np/" rel="noopener">Home</a><a href="index.html">Hydro Map</a><a href="projects.html" aria-current=page>Projects</a><a href="classification.html">Classification</a><a href="about.html">About &amp; data</a></nav>
 <div class="right"><button id="theme" type="button" aria-label="Toggle theme"></button><a class="parent" href="https://sandeepkafle.com.np/" rel="noopener">Main site &#8599;</a></div>
+<nav class="main" aria-label="Main"><a href="https://sandeepkafle.com.np/" rel="noopener">Home</a><a href="index.html">Hydro Map</a><a href="projects.html" aria-current=page>Projects</a><a href="classification.html">Classification</a><a href="about.html">About &amp; data</a></nav>
 </div></header>
 <main><div class="wrap">
 <p class="eyebrow">Database</p><h1>All hydropower projects</h1>
 <p class="lead">Search and sort the full list of 770 DoED-listed projects. Click a column to sort, a project name for full details.</p>
-<div class="card"><div class="filters wide">
+<details class="card fdet" id="fdet" open><summary>Search &amp; filters</summary><div class="filters wide">
 <div><label for="f-q">Search name, river, promoter, place</label><input id="f-q" type="search" placeholder="e.g. Marsyangdi, Chilime, Dolakha"></div>
 <div><label for="f-status">Status</label><select id="f-status"><option value="">All statuses</option></select></div>
 <div class="row2"><div><label for="f-class">Capacity class</label><select id="f-class"><option value="">All</option></select></div>
@@ -31,7 +31,7 @@
 <div><label for="f-max">Max MW</label><input id="f-max" type="number" min="0" step="any" inputmode="decimal"></div></div>
 <div class="chips" id="f-chips"></div>
 <button class="btn ghost" id="f-reset" type="button">Reset filters</button>
-</div></div>
+</div></details>
 <div class="toolbar"><div id="count" aria-live="polite">Loading…</div><button class="btn" id="csv" type="button">Download CSV</button></div>
 <div class="tablewrap"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
 <p style="text-align:center"><button class="btn ghost" id="more" type="button">Show more</button></p>
@@ -44,5 +44,5 @@
 <div><h4>Main website</h4><a href="https://sandeepkafle.com.np/" rel="noopener">sandeepkafle.com.np</a><br>Data refreshed 2026-10-29<br>&copy; <span class="yr">2026</span> Sandeep Kafle. Unofficial; not a government site.</div>
 </div></div></footer>
 <script>window.HN_BASE="";</script>
-<script src="assets/common.js?v=20261030103017"></script><script src="data/projects.js?v=20261030103017"></script><script src="assets/table.js?v=20261030103017"></script>
+<script src="assets/common.js?v=20261030115806"></script><script src="data/projects.js?v=20261030115806"></script><script src="assets/table.js?v=20261030115806"></script>
 </body></html>
