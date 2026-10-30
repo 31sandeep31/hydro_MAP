@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hydro.sandeepkafle.com.np/sitemap.xml

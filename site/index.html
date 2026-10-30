@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nepal Hydropower Map – Projects, Capacity &amp; Licences | Hydro Nepal</title>
+<meta name="description" content="Interactive map of 770 hydropower projects in Nepal from DoED: operating, under construction and survey-licensed, classified by status, capacity, province, district and river.">
+<link rel="canonical" href="https://hydro.sandeepkafle.com.np/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hydro Nepal">
+<meta property="og:title" content="Nepal Hydropower Map – Projects, Capacity &amp; Licences | Hydro Nepal"><meta property="og:description" content="Interactive map of 770 hydropower projects in Nepal from DoED: operating, under construction and survey-licensed, classified by status, capacity, province, district and river."><meta property="og:url" content="https://hydro.sandeepkafle.com.np/">
+<meta name="twitter:card" content="summary"><meta name="author" content="Sandeep Kafle">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Nepal hydropower projects", "url": "https://hydro.sandeepkafle.com.np/", "description": "Hydropower projects of Nepal with status, capacity, river, promoter and location, compiled from the Department of Electricity Development.", "creator": {"@type": "Person", "name": "Sandeep Kafle", "url": "https://sandeepkafle.com.np"}, "isBasedOn": "https://doed.gov.np/", "spatialCoverage": "Nepal", "dateModified": "2026-10-29", "license": "https://doed.gov.np/"}</script>
+</head><body>
+<header class="site"><div class="wrap">
+<a class="logo" href="index.html">Hydro Nepal</a>
+<nav class="main" aria-label="Main"><a href="https://sandeepkafle.com.np/" rel="noopener">Home</a><a href="index.html" aria-current=page>Hydro Map</a><a href="projects.html">Projects</a><a href="classification.html">Classification</a><a href="about.html">About &amp; data</a></nav>
+<div class="right"><button id="theme" type="button" aria-label="Toggle theme"></button><a class="parent" href="https://sandeepkafle.com.np/" rel="noopener">Main site &#8599;</a></div>
+</div></header>
+<main><div class="wrap">
+<p class="eyebrow">Maps &middot; Hydropower</p><h1>Nepal Hydropower Map</h1>
+<p class="lead">Explore 770 hydropower projects across Nepal: operating plants, projects under construction, survey-licensed sites and more. Filter by status, capacity, province, district and river, and see each project's licence area on the map.</p>
+<div class="stats"><div class="stat" style="--c:#0b6e8a"><div class="n">770</div><div class="l">projects in the DoED lists</div></div><div class="stat" style="--c:#1a9850"><div class="n">3.93 GW</div><div class="l">operating (219 plants)</div></div><div class="stat" style="--c:#f59e0b"><div class="n">8.41 GW</div><div class="l">under construction (48)</div></div><div class="stat" style="--c:#2b7bba"><div class="n">9.14 GW</div><div class="l">survey licensed (363)</div></div></div>
+<div class="mapwrap">
+<aside class="side" aria-label="Filters and results">
+<div id="summary" style="margin-bottom:10px">Loading…</div>
+<div class="filters">
+<div><label for="f-q">Search name, river, promoter, place</label><input id="f-q" type="search" placeholder="e.g. Marsyangdi, Chilime, Dolakha"></div>
+
+<div class="row2"><div><label for="f-class">Capacity class</label><select id="f-class"><option value="">All</option></select></div>
+<div><label for="f-province">Province</label><select id="f-province"><option value="">All</option></select></div></div>
+<div><label for="f-district">District</label><select id="f-district"><option value="">All districts</option></select></div>
+<div class="row2"><div><label for="f-min">Min MW</label><input id="f-min" type="number" min="0" step="any" inputmode="decimal"></div>
+<div><label for="f-max">Max MW</label><input id="f-max" type="number" min="0" step="any" inputmode="decimal"></div></div>
+<div class="chips" id="f-chips"></div>
+<button class="btn ghost" id="f-reset" type="button">Reset filters</button>
+</div>
+<div class="legend" id="legend" aria-label="Status legend"></div>
+<div class="layers"><label><input type="checkbox" id="t-prov" checked> Provinces</label><label><input type="checkbox" id="t-dist"> Districts</label><label><input type="checkbox" id="t-area"> Licence areas</label></div>
+<ul class="list" id="list"></ul>
+</aside>
+<div id="map" role="application" aria-label="Map of hydropower projects in Nepal"></div>
+</div>
+<p class="note">Circle size reflects installed or planned capacity. Positions are the centre of each project's licence area as published by DoED, so they are approximate. Click a project for details. <a href="about.html#method">Methodology</a>.</p>
+
+<h2>Hydropower in Nepal</h2>
+<div class="prose">
+<p>Nepal's steep, snow- and monsoon-fed rivers make it one of the world's most promising hydropower countries. Commonly cited studies put the theoretical potential at around 83,000 MW, with roughly 42,000 MW considered economically feasible. Today's operating fleet is a fraction of that, which is why hundreds of survey and construction licences are active.</p>
+<p>This atlas combines the licence lists published by the Department of Electricity Development (DoED) with administrative boundaries from the Survey Department, so you can see where projects sit relative to provinces and districts. Read more on the <a href="about.html">About page</a>, or see how projects break down on the <a href="classification.html">classification page</a>.</p>
+<p>Start with the <a href="projects.html?status=Operating">219 operating plants</a>, the <a href="projects.html?status=Under%20construction">48 projects under construction</a>, or the <a href="projects.html?class=Mega%20(500%2B%20MW)">largest projects (500+ MW)</a>.</p>
+</div>
+<div class="backlink-box">Hydro Nepal is one of the tools and maps on <a href="https://sandeepkafle.com.np/" rel="noopener">sandeepkafle.com.np</a>. Visit the main site for more projects and contact details.</div>
+</div></main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Hydro Nepal</h4>An open map and database of Nepal's hydropower projects. Part of <a href="https://sandeepkafle.com.np/" rel="noopener">sandeepkafle.com.np</a>.</div>
+<div><h4>Data sources</h4>Project licences &amp; status: <a href="https://doed.gov.np/" rel="noopener nofollow">Department of Electricity Development</a>.<br>Administrative boundaries: Survey Department, Government of Nepal.</div>
+<div><h4>Explore</h4><a href="index.html">Interactive map</a><br><a href="projects.html">All projects</a><br><a href="classification.html">Classification</a><br><a href="about.html">About &amp; methodology</a></div>
+<div><h4>Main website</h4><a href="https://sandeepkafle.com.np/" rel="noopener">sandeepkafle.com.np</a><br>Data refreshed 2026-10-29<br>&copy; <span class="yr">2026</span> Sandeep Kafle. Unofficial; not a government site.</div>
+</div></div></footer>
+<script>window.HN_BASE="";</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script><script src="assets/common.js"></script><script src="data/projects.js"></script><script src="data/provinces.js"></script><script src="data/districts.js"></script><script src="assets/map.js"></script>
+</body></html>
