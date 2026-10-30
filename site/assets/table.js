@@ -37,4 +37,4 @@
     const csv=[h.join(',')].concat(rows.map(p=>[p.name,p.mw,p.status,p.class,p.river,p.districts.join('; '),p.province,p.promoter,p.lic,p.issue_bs,p.valid_bs,p.cod_bs,p.lat,p.lon,p.src].map(q).join(','))).join('\n');
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));a.download='nepal-hydropower-projects.csv';a.click();
   };
-})().catch(e=>{document.getElementById('count').textContent='Could not load data ('+e.message+'). Serve the site over HTTP.'});
+})().catch(e=>{document.getElementById('count').textContent='Could not load data ('+e.message+'). Try a hard refresh (Ctrl+F5).'});

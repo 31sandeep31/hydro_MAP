@@ -110,7 +110,13 @@ def filters_html(status_select=True, wide=False):
 def tot(rows, k="mw"): return sum(p[k] or 0 for p in rows)
 
 
+BUILD = datetime.datetime.now().strftime("%Y%m%d%H%M%S")
+ASSET_RE = re.compile(r'((?:src|href)="(?:\.\./)?(?:assets|data)/[^"?]+\.(?:js|css))"')
+
+
 def write(path, content):
+    if path.endswith(".html"):  # cache-bust unhashed assets so CDNs never serve a stale copy/404
+        content = ASSET_RE.sub(lambda m: m[1] + "?v=" + BUILD + '"', content)
     full = os.path.join(SITE_DIR, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     open(full, "w", encoding="utf-8").write(content)

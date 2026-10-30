@@ -42,4 +42,4 @@
     return `<tr><th scope="row" style="cursor:default">${pr}</th>`+STATUS.map(s=>{const x=r.filter(p=>p.status===s.k);
       return `<td class="num"><a href="${BASE}projects.html?province=${pr}&status=${encodeURIComponent(s.k)}">${fmtMW(x.reduce((a,p)=>a+p.mw,0))}</a></td>`}).join('')+'</tr>'}).join('');
   $('xtab').innerHTML=`<thead><tr><th style="cursor:default">Province (MW)</th>${STATUS.map(s=>`<th class="num" style="cursor:default">${esc(s.k)}</th>`).join('')}</tr></thead><tbody>${tb}</tbody>`;
-})().catch(e=>{document.getElementById('bars').textContent='Could not load data ('+e.message+'). Serve the site over HTTP.'});
+})().catch(e=>{document.getElementById('bars').textContent='Could not load data ('+e.message+'). Try a hard refresh (Ctrl+F5).'});

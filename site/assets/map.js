@@ -64,4 +64,4 @@
   $('list').addEventListener('click',e=>{const li=e.target.closest('li[data-id]');if(!li)return;
     const m=marks.get(+li.dataset.id);if(m){map.flyTo(m.getLatLng(),11);m.openPopup()}});
   F.fire();
-})().catch(e=>{document.getElementById('map').innerHTML='<p style="padding:20px">Could not load map data: '+e.message+'. Serve the site over HTTP rather than opening the file directly.</p>'});
+})().catch(e=>{document.getElementById('map').innerHTML='<p style="padding:20px">Could not load map data ('+e.message+'). Try a hard refresh (Ctrl+F5). If it persists, the data files may be missing from the deployment.</p>'});
