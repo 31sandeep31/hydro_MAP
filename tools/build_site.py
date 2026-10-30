@@ -75,7 +75,7 @@ def layout(title, desc, path, body, base="", active=None, head="", scripts="", l
 </head><body>
 <header class="site"><div class="wrap">
 <a class="logo" href="{base}index.html">Hydro Nepal</a>
-<div class="right"><button id="theme" type="button" aria-label="Toggle theme"></button><a class="parent" href="{MAIN}/" rel="noopener">Main site &#8599;</a></div>
+<div class="right"><button id="theme" type="button" aria-label="Toggle theme"></button></div>
 <nav class="main" aria-label="Main"><a href="{MAIN}/" rel="noopener">Home</a>{nav}</nav>
 </div></header>
 <main><div class="wrap">
